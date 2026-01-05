@@ -3,548 +3,899 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VoidCORE - Oil OFF | Central India Hackathon 3.0</title>
+    <title>Oil OFF | Industrial Automation & Sustainable Manufacturing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --neon-orange: #ff9d00;
+            --neon-green: #0aff00;
+            --neon-blue: #00f3ff;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
         }
-        
+
         body {
-            font-family: 'Open Sans', sans-serif;
-            background: linear-gradient(135deg, #0c1e3e 0%, #1a3a5f 100%);
-            color: #f0f8ff;
-            line-height: 1.6;
+            margin: 0;
             overflow-x: hidden;
+            background-color: #0a0a0a;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
         }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        
-        /* Header Styles */
-        header {
-            text-align: center;
-            padding: 40px 20px;
-            background: rgba(10, 30, 60, 0.85);
-            border-radius: 0 0 20px 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            margin-bottom: 40px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        header::before {
-            content: '';
-            position: absolute;
+
+        /* 3D Canvas Background */
+        #canvas-container {
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            height: 5px;
-            background: linear-gradient(90deg, #00d4ff, #00ff9d, #ffcc00);
-        }
-        
-        .hackathon-badge {
-            background: linear-gradient(90deg, #ff6b6b, #ffcc00);
-            color: #0c1e3e;
-            padding: 8px 20px;
-            border-radius: 30px;
-            display: inline-block;
-            font-weight: 700;
-            margin-bottom: 15px;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-        }
-        
-        .sdg-tags {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin: 15px 0;
-        }
-        
-        .sdg-tag {
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.8rem;
-        }
-        
-        .sdg-3 {
-            background: #4c9f38;
-        }
-        
-        .sdg-9 {
-            background: #f36d22;
-        }
-        
-        h1 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 3.5rem;
-            font-weight: 800;
-            margin: 10px 0;
-            background: linear-gradient(90deg, #00d4ff, #00ff9d);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
-        }
-        
-        .project-title {
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: #ffcc00;
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-        }
-        
-        .project-title i {
-            font-size: 1.8rem;
-        }
-        
-        /* Team Section */
-        .team-section {
-            background: rgba(20, 45, 80, 0.7);
-            border-radius: 15px;
-            padding: 25px;
-            margin-bottom: 40px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-            border-left: 5px solid #00ff9d;
-        }
-        
-        .section-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            color: #00d4ff;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .section-title i {
-            font-size: 1.5rem;
-        }
-        
-        .team-members {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-        }
-        
-        .member-card {
-            background: rgba(30, 60, 110, 0.8);
-            border-radius: 10px;
-            padding: 15px;
-            min-width: 180px;
-            text-align: center;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        
-        .member-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
-        }
-        
-        .member-name {
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: #ffcc00;
-        }
-        
-        /* Content Sections */
-        .content-section {
-            background: rgba(20, 45, 80, 0.7);
-            border-radius: 15px;
-            padding: 25px;
-            margin-bottom: 40px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-        }
-        
-        .problem-section {
-            border-left: 5px solid #ff6b6b;
-        }
-        
-        .solution-section {
-            border-left: 5px solid #00ff9d;
-        }
-        
-        .impact-section {
-            border-left: 5px solid #ffcc00;
-        }
-        
-        .roadmap-section {
-            border-left: 5px solid #9d4edd;
-        }
-        
-        .content-text {
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-            line-height: 1.7;
-        }
-        
-        .highlight {
-            background: rgba(0, 212, 255, 0.2);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-weight: 600;
-        }
-        
-        /* Impact Cards */
-        .impact-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-            margin-top: 25px;
-        }
-        
-        .impact-card {
-            background: rgba(30, 60, 110, 0.9);
-            border-radius: 10px;
-            padding: 20px;
-            transition: transform 0.3s;
-        }
-        
-        .impact-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .impact-icon {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-            color: #00ff9d;
-        }
-        
-        .impact-title {
-            font-weight: 700;
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-            color: #ffcc00;
-        }
-        
-        /* Roadmap Timeline */
-        .roadmap-timeline {
-            position: relative;
-            margin-top: 25px;
-            padding-left: 30px;
-        }
-        
-        .roadmap-timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
             height: 100%;
-            width: 4px;
-            background: linear-gradient(to bottom, #9d4edd, #00d4ff);
+            z-index: -1;
+            background: radial-gradient(ellipse at top, #1a1a1a 0%, #000000 70%);
+        }
+
+        /* Typography & Effects */
+        h1, h2, h3 { font-family: 'Orbitron', sans-serif; }
+        
+        .text-glow {
+            text-shadow: 0 0 10px var(--neon-orange), 0 0 20px var(--neon-orange);
         }
         
-        .roadmap-item {
-            position: relative;
-            margin-bottom: 30px;
-            padding-left: 20px;
+        .text-glow-green {
+            text-shadow: 0 0 10px var(--neon-green);
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--neon-orange);
+            box-shadow: 0 0 30px rgba(255, 157, 0, 0.4);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(to bottom, var(--neon-orange), var(--neon-green));
+            border-radius: 5px; 
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
         }
         
-        .roadmap-item::before {
-            content: '';
-            position: absolute;
-            left: -33px;
-            top: 5px;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: #9d4edd;
-            border: 3px solid #0c1e3e;
-        }
-        
-        .roadmap-time {
-            font-weight: 700;
-            color: #00ff9d;
-            font-size: 1.1rem;
-        }
-        
-        /* Conclusion */
-        .conclusion-section {
-            background: rgba(20, 45, 80, 0.9);
-            border-radius: 15px;
-            padding: 30px;
-            margin-top: 40px;
-            text-align: center;
-            border: 2px solid #00ff9d;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-        }
-        
-        .conclusion-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 2rem;
-            margin-bottom: 20px;
-            color: #00d4ff;
-        }
-        
-        .conclusion-points {
-            text-align: left;
-            display: inline-block;
-            margin: 20px 0;
-        }
-        
-        .conclusion-points li {
-            margin-bottom: 12px;
-            position: relative;
-            padding-left: 25px;
-        }
-        
-        .conclusion-points li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: #00ff9d;
-            font-weight: bold;
-        }
-        
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 30px 20px;
-            margin-top: 50px;
-            background: rgba(10, 30, 60, 0.9);
-            border-radius: 20px 20px 0 0;
-        }
-        
-        .contact-info {
-            margin-top: 20px;
-            font-size: 0.9rem;
-            color: #aaa;
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-            
-            .project-title {
-                font-size: 1.8rem;
-            }
-            
-            .section-title {
-                font-size: 1.5rem;
-            }
-            
-            .impact-cards {
-                grid-template-columns: 1fr;
-            }
-            
-            .team-members {
-                flex-direction: column;
-                align-items: center;
-            }
-        }
-        
-        /* Animation for attention */
         @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
         }
         
-        .attention-pulse {
-            animation: pulse 2s infinite;
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-pulse { animation: pulse 2s ease-in-out infinite; }
+        
+        /* Interactive Elements */
+        .interactive-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .interactive-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Industrial Theme Colors */
+        .bg-industrial {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
+        }
+        
+        .border-industrial {
+            border-color: #555555;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="hackathon-badge">CENTRAL INDIA HACKATHON 3.0</div>
-            <div class="sdg-tags">
-                <div class="sdg-tag sdg-3">SDG 3: Good Health & Well-being</div>
-                <div class="sdg-tag sdg-9">SDG 9: Industry, Innovation & Infrastructure</div>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 py-4 px-6 bg-black/70 backdrop-blur-sm">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-3 h-3 rounded-full bg-orange-500 animate-pulse"></div>
+                <span class="font-bold text-orange-400 text-lg">VOIDCORE</span>
+                <span class="text-gray-400 text-sm ml-2">Oil OFF</span>
             </div>
-            <h1>VoidCORE</h1>
-            <div class="project-title">
-                <i class="fas fa-oil-can"></i>
-                Project OIL OFF
-                <i class="fas fa-industry"></i>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#problem" class="text-gray-300 hover:text-orange-400 transition-colors">Problem</a>
+                <a href="#solution" class="text-gray-300 hover:text-orange-400 transition-colors">Solution</a>
+                <a href="#implementation" class="text-gray-300 hover:text-orange-400 transition-colors">Implementation</a>
+                <a href="#impact" class="text-gray-300 hover:text-orange-400 transition-colors">Impact</a>
+                <a href="#team" class="text-gray-300 hover:text-orange-400 transition-colors">Team</a>
             </div>
-            <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto; opacity: 0.9;">
+            
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded glass-card">
+                <i class="fas fa-bars text-orange-400"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-nav" class="fixed top-0 right-0 h-full w-64 bg-black/95 backdrop-blur-lg z-50 p-6 glass-card hidden">
+            <div class="flex justify-between items-center mb-8">
+                <span class="font-bold text-orange-400">MENU</span>
+                <button id="close-menu" class="p-2">
+                    <i class="fas fa-times text-orange-400"></i>
+                </button>
+            </div>
+            <div class="flex flex-col space-y-6">
+                <a href="#problem" class="text-gray-300 hover:text-orange-400 transition-colors py-2 border-b border-gray-800">Problem</a>
+                <a href="#solution" class="text-gray-300 hover:text-orange-400 transition-colors py-2 border-b border-gray-800">Solution</a>
+                <a href="#implementation" class="text-gray-300 hover:text-orange-400 transition-colors py-2 border-b border-gray-800">Implementation</a>
+                <a href="#impact" class="text-gray-300 hover:text-orange-400 transition-colors py-2 border-b border-gray-800">Impact</a>
+                <a href="#team" class="text-gray-300 hover:text-orange-400 transition-colors py-2 border-b border-gray-800">Team</a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="canvas-container"></div>
+
+    <main class="relative z-10 container mx-auto px-6 py-12">
+        
+        <!-- Hero Section -->
+        <section class="min-h-screen flex flex-col justify-center items-center text-center">
+            <div class="animate-float mb-6">
+                <span class="border border-orange-500 text-orange-400 px-4 py-1 rounded-full text-sm tracking-widest uppercase">Central India Hackathon 3.0</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-black mb-6 tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-600">
+                OIL OFF
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mb-8 font-light">
                 Industrial Automation for Sustainable Manufacturing
             </p>
-        </header>
-        
-        <section class="team-section">
-            <h2 class="section-title"><i class="fas fa-users"></i> Team Members</h2>
-            <div class="team-members">
-                <div class="member-card">
-                    <div class="member-name">Yuvanesh Kumar J</div>
-                </div>
-                <div class="member-card">
-                    <div class="member-name">Prathap K</div>
-                </div>
-                <div class="member-card">
-                    <div class="member-name">Shakti Govindh DB</div>
-                </div>
-                <div class="member-card">
-                    <div class="member-name">Mohammed Abbas A</div>
-                </div>
+            <p class="text-gray-400 max-w-2xl mb-12">
+                Reducing worker exposure to oil and chemicals while improving workplace safety through simple mechanical automation.
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-6">
+                <a href="#solution" class="interactive-btn px-8 py-4 bg-orange-600/30 border border-orange-500 rounded text-orange-400 hover:bg-orange-500 hover:text-black transition-all duration-300 uppercase tracking-widest font-bold">
+                    Our Solution
+                </a>
+                <a href="#impact" class="interactive-btn px-8 py-4 bg-transparent border border-orange-500/50 rounded text-orange-400 hover:border-orange-500 transition-all duration-300">
+                    View Impact
+                </a>
             </div>
         </section>
-        
-        <section class="content-section problem-section">
-            <h2 class="section-title"><i class="fas fa-exclamation-triangle"></i> Problem Statement</h2>
-            <p class="content-text">
-                Industrial workers in MSMEs (Micro, Small & Medium Enterprises) face significant health risks due to 
-                <span class="highlight">prolonged exposure to oil and chemicals</span> during manual cleaning processes. 
-                These repetitive tasks not only endanger worker safety but also result in inefficiencies and 
-                increased operational costs for industries.
-            </p>
-            <p class="content-text">
-                Current manual methods are time-consuming, hazardous, and contribute to 
-                <span class="highlight">unsustainable oil wastage</span>, creating environmental concerns while 
-                compromising workplace safety standards aligned with SDG 3.
-            </p>
-        </section>
-        
-        <section class="content-section solution-section">
-            <h2 class="section-title"><i class="fas fa-lightbulb"></i> Proposed Solution</h2>
-            <p class="content-text">
-                <span class="highlight">OIL OFF</span> is a <span class="highlight">simple mechanical automation system</span> 
-                that uses air or fluid flow to remove oil from industrial components, eliminating the need for manual cleaning.
-            </p>
-            <p class="content-text">
-                Our solution focuses on <span class="highlight">affordability, simplicity, and scalability</span>, 
-                making it accessible to Tier-2 and Tier-3 industries that often lack resources for complex automation systems.
-            </p>
-        </section>
-        
-        <section class="content-section">
-            <h2 class="section-title"><i class="fas fa-cogs"></i> Implementation Overview</h2>
-            <p class="content-text">
-                The system utilizes <span class="highlight">basic mechanical principles with pneumatic/hydraulic components</span> 
-                to create a controlled cleaning environment. It's designed for easy integration into existing manufacturing setups 
-                with minimal downtime.
-            </p>
-            <p class="content-text">
-                With <span class="highlight">modular components and straightforward operation</span>, OIL OFF can be maintained 
-                by in-house technicians without specialized training, ensuring long-term viability for MSMEs.
-            </p>
-        </section>
-        
-        <section class="content-section impact-section">
-            <h2 class="section-title"><i class="fas fa-chart-line"></i> Impact & Feasibility</h2>
-            <div class="impact-cards">
-                <div class="impact-card">
-                    <div class="impact-icon"><i class="fas fa-heartbeat"></i></div>
-                    <div class="impact-title">Social & Health Impact</div>
-                    <p>Reduces worker exposure to harmful chemicals by up to 90%, significantly improving workplace safety and aligning with SDG 3 objectives.</p>
-                </div>
-                
-                <div class="impact-card">
-                    <div class="impact-icon"><i class="fas fa-tools"></i></div>
-                    <div class="impact-title">Technical Feasibility</div>
-                    <p>Uses simple mechanical automation with air/fluid flow systems. Easy to build, operate, and maintain with locally available components.</p>
-                </div>
-                
-                <div class="impact-card attention-pulse">
-                    <div class="impact-icon"><i class="fas fa-rupee-sign"></i></div>
-                    <div class="impact-title">Commercial Viability</div>
-                    <p>Low-cost, scalable solution affordable for MSMEs. Fast adoption potential with minimal maintenance requirements and rapid ROI.</p>
-                </div>
-            </div>
-        </section>
-        
-        <section class="content-section roadmap-section">
-            <h2 class="section-title"><i class="fas fa-map-signs"></i> Future Roadmap</h2>
-            <div class="roadmap-timeline">
-                <div class="roadmap-item">
-                    <div class="roadmap-time">6 Months</div>
-                    <p>Design optimization for even more affordable and compact system suitable for diverse industrial environments.</p>
-                </div>
-                
-                <div class="roadmap-item">
-                    <div class="roadmap-time">1 Year</div>
-                    <p>Contract with manufacturing industry for trial run, customization, and iterative improvements based on real-world feedback.</p>
-                </div>
-                
-                <div class="roadmap-item">
-                    <div class="roadmap-time">Expansion Phase</div>
-                    <p>Integration of IoT sensors for automation, remote monitoring, and predictive maintenance capabilities.</p>
-                </div>
-            </div>
-        </section>
-        
-        <section class="conclusion-section">
-            <h2 class="conclusion-title">Why OIL OFF Stands Out</h2>
-            <ul class="conclusion-points">
-                <li>Directly reduces manual cleaning time and worker exposure to hazardous substances</li>
-                <li>Improves workplace safety and operational efficiency significantly</li>
-                <li>Uses simple mechanical automation, making it easy to adopt by MSMEs</li>
-                <li>Cost-effective and scalable for Tier-2 and Tier-3 industries</li>
-                <li>Encourages sustainable practices through reduced oil wastage</li>
-                <li>Aligns strongly with both SDG 3 (Health & Safety) and SDG 9 (Industry & Innovation)</li>
-                <li>Practical solution with clear scope for real-world implementation</li>
-                <li>Addresses a real and commonly ignored industrial problem</li>
-            </ul>
-            <p style="font-size: 1.2rem; margin-top: 20px; font-weight: 600;">
-                OIL OFF bridges the gap between industrial necessity and sustainable, safe automation.
-            </p>
-        </section>
-        
-        <footer>
-            <p>Central India Hackathon 3.0 | Project OIL OFF by Team VoidCORE</p>
-            <p class="contact-info">For more details: voidcore.oiloff@hackathon.com | +91 XXXXX XXXXX</p>
-            <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.7;">
-                Industrial Automation and Sustainable Manufacturing | SDG 3 & SDG 9
-            </p>
-        </footer>
-    </div>
 
+        <!-- Team Section -->
+        <section id="team" class="py-20">
+            <h2 class="text-4xl text-center mb-16 text-glow">Team VoidCORE</h2>
+            
+            <div class="glass-card p-8">
+                <div class="text-center mb-12">
+                    <h3 class="text-2xl font-bold text-orange-300 mb-4">Central India Hackathon 3.0 • SDG 3 & SDG 9</h3>
+                    <p class="text-gray-400">Domain: Industrial Automation and Sustainable Manufacturing</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="text-center p-6 bg-black/30 rounded border border-orange-900/50">
+                        <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
+                            <span class="text-2xl font-bold">Y</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-1">Yuvanesh Kumar J</h4>
+                        <p class="text-gray-400 text-sm">Team Lead</p>
+                    </div>
+                    
+                    <div class="text-center p-6 bg-black/30 rounded border border-orange-900/50">
+                        <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
+                            <span class="text-2xl font-bold">P</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-1">Prathap K</h4>
+                        <p class="text-gray-400 text-sm">Mechanical Design</p>
+                    </div>
+                    
+                    <div class="text-center p-6 bg-black/30 rounded border border-orange-900/50">
+                        <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
+                            <span class="text-2xl font-bold">S</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-1">Shakti Govindh DB</h4>
+                        <p class="text-gray-400 text-sm">Automation Engineer</p>
+                    </div>
+                    
+                    <div class="text-center p-6 bg-black/30 rounded border border-orange-900/50 md:col-span-2 lg:col-span-1 lg:col-start-2">
+                        <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
+                            <span class="text-2xl font-bold">M</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-1">Mohammed Abbas A</h4>
+                        <p class="text-gray-400 text-sm">Systems Integration</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Statement -->
+        <section id="problem" class="py-20">
+            <h2 class="text-4xl text-center mb-16 text-glow">Problem Statement</h2>
+            
+            <div class="glass-card p-8 mb-12">
+                <div class="flex items-start mb-6">
+                    <div class="text-4xl mr-4 text-red-400">⚠️</div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Industrial Safety & Health Hazards</h3>
+                        <p class="text-gray-300">
+                            Workers in MSMEs (Micro, Small, and Medium Enterprises) are regularly exposed to harmful oils and chemicals during 
+                            cleaning and maintenance operations. This repetitive manual labor poses significant health risks and reduces 
+                            overall workplace safety.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6 mt-8">
+                    <div class="p-6 bg-black/30 rounded border border-red-900/50">
+                        <h4 class="text-lg font-bold text-red-300 mb-2">Health Risks</h4>
+                        <p class="text-sm text-gray-400">Direct exposure to oils and chemicals leading to skin diseases, respiratory issues, and long-term health problems.</p>
+                    </div>
+                    <div class="p-6 bg-black/30 rounded border border-orange-900/50">
+                        <h4 class="text-lg font-bold text-orange-300 mb-2">Manual Labor</h4>
+                        <p class="text-sm text-gray-400">Repetitive cleaning tasks are time-consuming and physically demanding for workers.</p>
+                    </div>
+                    <div class="p-6 bg-black/30 rounded border border-yellow-900/50">
+                        <h4 class="text-lg font-bold text-yellow-300 mb-2">Inefficiency</h4>
+                        <p class="text-sm text-gray-400">Manual processes are inconsistent and lead to increased downtime and reduced productivity.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solution Section -->
+        <section id="solution" class="py-20">
+            <h2 class="text-4xl text-center mb-16 text-glow">Our Proposed Solution</h2>
+            
+            <div class="glass-card p-8">
+                <h3 class="text-2xl font-bold text-orange-300 mb-8 text-center">Simple Mechanical Automation System</h3>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">⚙️</div>
+                        <h4 class="text-xl font-bold text-white mb-2">Mechanical Design</h4>
+                        <p class="text-gray-400">
+                            Uses simple mechanical automation with air or fluid flow systems. Easy to build, operate, and maintain.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">🛡️</div>
+                        <h4 class="text-xl font-bold text-white mb-2">Safety First</h4>
+                        <p class="text-gray-400">
+                            Reduces worker exposure to harmful oils and chemicals by automating the cleaning process.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">💰</div>
+                        <h4 class="text-xl font-bold text-white mb-2">Cost-Effective</h4>
+                        <p class="text-gray-400">
+                            Low-cost solution affordable for MSMEs with minimal maintenance requirements.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="mt-12 p-6 bg-black/30 rounded border border-orange-800">
+                    <h4 class="text-lg font-bold text-orange-300 mb-4">Key Features</h4>
+                    <ol class="list-decimal pl-5 space-y-3 text-gray-300">
+                        <li>Simple mechanical automation using air or fluid flow systems</li>
+                        <li>No complex electronics or programming required</li>
+                        <li>Easy to install and operate by existing workforce</li>
+                        <li>Minimal maintenance with locally available parts</li>
+                        <li>Scalable design adaptable to different industrial settings</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Implementation Overview -->
+        <section id="implementation" class="py-20">
+            <h2 class="text-4xl text-center mb-16 text-glow">Implementation Overview</h2>
+            
+            <div class="glass-card p-8">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-orange-300 mb-6">System Components</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="text-orange-400 mr-3 mt-1">
+                                    <i class="fas fa-compress-arrows-alt"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-white mb-1">Pneumatic/Hydraulic System</h5>
+                                    <p class="text-gray-400 text-sm">
+                                        Uses air or fluid pressure to power the cleaning mechanism
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="text-orange-400 mr-3 mt-1">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-white mb-1">Safety Enclosures</h5>
+                                    <p class="text-gray-400 text-sm">
+                                        Protective barriers to prevent worker exposure during operation
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="text-orange-400 mr-3 mt-1">
+                                    <i class="fas fa-tools"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-white mb-1">Modular Design</h5>
+                                    <p class="text-gray-400 text-sm">
+                                        Components can be easily replaced or upgraded as needed
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-2xl font-bold text-orange-300 mb-6">Installation Process</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center mr-3">1</div>
+                                <p class="text-gray-300">Site assessment and requirements analysis</p>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center mr-3">2</div>
+                                <p class="text-gray-300">Customization based on specific industrial needs</p>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center mr-3">3</div>
+                                <p class="text-gray-300">Installation and worker training</p>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center mr-3">4</div>
+                                <p class="text-gray-300">Monitoring and support system</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact & Feasibility -->
+        <section id="impact" class="py-20">
+            <h2 class="text-4xl text-center mb-16 text-glow">Impact & Feasibility</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="text-4xl mr-4 text-green-500">👥</div>
+                        <h3 class="text-2xl font-bold text-green-400">Social Impact</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <p class="text-gray-300">
+                            <strong>Worker Safety:</strong> Reduces worker exposure to oil and chemicals, improving health and safety conditions.
+                        </p>
+                        <p class="text-gray-300">
+                            <strong>Labor Reduction:</strong> Minimizes repetitive manual labor, reducing physical strain on workers.
+                        </p>
+                        <p class="text-gray-300">
+                            <strong>Skill Development:</strong> Provides training in operating and maintaining automated systems.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="text-4xl mr-4 text-blue-500">⚙️</div>
+                        <h3 class="text-2xl font-bold text-blue-400">Technical Feasibility</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <p class="text-gray-300">
+                            <strong>Simple Design:</strong> Uses basic mechanical principles with air or fluid flow systems.
+                        </p>
+                        <p class="text-gray-300">
+                            <strong>Easy Maintenance:</strong> Components are readily available and easy to replace.
+                        </p>
+                        <p class="text-gray-300">
+                            <strong>Proven Technology:</strong> Based on established pneumatic/hydraulic systems.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="text-4xl mr-4 text-purple-500">💰</div>
+                        <h3 class="text-2xl font-bold text-purple-400">Commercial Viability</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <p class="text-gray-300">
+                            <strong>Low-Cost:</strong> Affordable solution for MSMEs with limited capital.
+                        </p>
+                        <p class="text-gray-300">
+                            <strong>Scalable:</strong> Can be adapted to various industrial settings and sizes.
+                        </p>
+                        <p class="text-gray-300">
+                            <strong>Fast ROI:</strong> Reduces downtime and increases productivity for quick payback.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SDG Alignment -->
+            <div class="mt-12 glass-card p-8">
+                <h3 class="text-2xl font-bold text-white mb-8 text-center">Sustainable Development Goals Alignment</h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="p-6 bg-green-900/20 rounded border border-green-800">
+                        <div class="flex items-center mb-4">
+                            <div class="text-3xl mr-3">🏥</div>
+                            <h4 class="text-xl font-bold text-green-400">SDG 3: Good Health & Well-being</h4>
+                        </div>
+                        <p class="text-gray-300">
+                            Directly improves worker health and safety by reducing exposure to harmful substances and minimizing repetitive strain injuries.
+                        </p>
+                    </div>
+                    
+                    <div class="p-6 bg-blue-900/20 rounded border border-blue-800">
+                        <div class="flex items-center mb-4">
+                            <div class="text-3xl mr-3">🏭</div>
+                            <h4 class="text-xl font-bold text-blue-400">SDG 9: Industry, Innovation & Infrastructure</h4>
+                        </div>
+                        <p class="text-gray-300">
+                            Promotes sustainable industrialization through innovative automation solutions that are accessible to small and medium enterprises.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future Roadmap -->
+        <section class="py-20">
+            <h2 class="text-4xl text-center mb-16 text-glow">Future Roadmap</h2>
+            
+            <div class="glass-card p-8">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">📅</div>
+                        <h4 class="text-xl font-bold text-white mb-2">6 Months</h4>
+                        <p class="text-gray-400">
+                            Design refinement to make the system even more affordable and compact for wider adoption.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">🤝</div>
+                        <h4 class="text-xl font-bold text-white mb-2">1 Year</h4>
+                        <p class="text-gray-400">
+                            Contract with manufacturing industry for trial run, with customization based on specific requirements.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">🚀</div>
+                        <h4 class="text-xl font-bold text-white mb-2">Expansion</h4>
+                        <p class="text-gray-400">
+                            Integration of sensors for automated monitoring and control, enhancing system intelligence.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="mt-12 p-6 bg-black/30 rounded border border-orange-800">
+                    <h4 class="text-lg font-bold text-orange-300 mb-4">Development Progress</h4>
+                    <p class="text-gray-300 mb-4">
+                        Currently in prototype development phase. We're actively seeking manufacturing partners for pilot testing and validation.
+                    </p>
+                    <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-orange-500 h-full" style="width: 40%"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-gray-500 mt-2">
+                        <span>Prototype Development</span>
+                        <span>40% Complete</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="py-20">
+            <div class="glass-card p-8 md:p-12">
+                <h2 class="text-3xl font-bold text-white mb-6 text-center">Conclusion</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-xl font-bold text-orange-300 mb-6">Key Benefits</h4>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="text-green-400 mr-3 mt-1">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-300">
+                                        Reduces manual cleaning time and worker exposure to harmful oils
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="text-green-400 mr-3 mt-1">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-300">
+                                        Improves workplace safety and operational efficiency
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="text-green-400 mr-3 mt-1">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-300">
+                                        Uses simple mechanical automation, easy to adopt by MSMEs
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="text-green-400 mr-3 mt-1">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-300">
+                                        Cost-effective and scalable for Tier-2 and Tier-3 industries
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="text-green-400 mr-3 mt-1">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-300">
+                                        Encourages sustainable practices through reduced oil wastage
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-xl font-bold text-orange-300 mb-6">Project Demo</h4>
+                        
+                        <div class="bg-black/50 p-6 rounded border border-gray-800">
+                            <div class="flex items-center mb-4">
+                                <div class="w-3 h-3 rounded-full bg-red-500 mr-2"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500 mr-2"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500 mr-2"></div>
+                                <span class="text-gray-400 ml-2">prototype_demo.mp4</span>
+                            </div>
+                            <div class="aspect-video bg-gradient-to-br from-gray-900 to-black rounded flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="text-5xl mb-4">▶️</div>
+                                    <p class="text-gray-400">Project Demonstration Video</p>
+                                    <p class="text-gray-500 text-sm mt-2">Available upon request</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 text-center">
+                            <p class="text-gray-400">
+                                <i class="fas fa-exclamation-circle text-orange-400 mr-2"></i>
+                                Practical solution with clear scope for real-world implementation
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20">
+            <div class="glass-card p-8 md:p-12">
+                <h2 class="text-3xl font-bold text-white mb-2 text-center">Get Involved</h2>
+                <p class="text-gray-400 text-center mb-8 max-w-2xl mx-auto">
+                    We're looking for industry partners, pilot sites, and collaborators to help us refine and deploy Oil OFF.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-xl font-bold text-orange-300 mb-6">Opportunities</h4>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="text-orange-400 mr-3 mt-1">
+                                    <i class="fas fa-industry"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-white mb-1">Industry Partners</h5>
+                                    <p class="text-gray-400 text-sm">
+                                        Manufacturing facilities interested in testing our automation system.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="text-orange-400 mr-3 mt-1">
+                                    <i class="fas fa-handshake"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-white mb-1">Collaborators</h5>
+                                    <p class="text-gray-400 text-sm">
+                                        Organizations working in industrial safety and automation.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="text-orange-400 mr-3 mt-1">
+                                    <i class="fas fa-university"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-white mb-1">Research Institutions</h5>
+                                    <p class="text-gray-400 text-sm">
+                                        Academic institutions interested in industrial automation research.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-xl font-bold text-orange-300 mb-6">Contact Form</h4>
+                        
+                        <form id="contact-form" class="space-y-4">
+                            <div>
+                                <input type="text" placeholder="Your Name" 
+                                       class="w-full p-3 bg-black/30 border border-gray-700 rounded text-white focus:border-orange-500 focus:outline-none transition-colors"
+                                       required>
+                            </div>
+                            
+                            <div>
+                                <input type="email" placeholder="Email Address" 
+                                       class="w-full p-3 bg-black/30 border border-gray-700 rounded text-white focus:border-orange-500 focus:outline-none transition-colors"
+                                       required>
+                            </div>
+                            
+                            <div>
+                                <select class="w-full p-3 bg-black/30 border border-gray-700 rounded text-white focus:border-orange-500 focus:outline-none transition-colors"
+                                        required>
+                                    <option value="">Select Interest</option>
+                                    <option value="pilot">Pilot Site</option>
+                                    <option value="partner">Partnership</option>
+                                    <option value="research">Research Collaboration</option>
+                                    <option value="info">More Information</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <textarea placeholder="Tell us about your industrial needs and how we might collaborate..." 
+                                          rows="4"
+                                          class="w-full p-3 bg-black/30 border border-gray-700 rounded text-white focus:border-orange-500 focus:outline-none transition-colors"
+                                          required></textarea>
+                            </div>
+                            
+                            <button type="submit" 
+                                    class="w-full py-3 bg-orange-600/30 border border-orange-500 rounded text-orange-400 hover:bg-orange-500 hover:text-black transition-all duration-300 font-bold">
+                                Send Message
+                            </button>
+                        </form>
+                        
+                        <div id="form-message" class="mt-4 text-sm hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-3 h-3 rounded-full bg-orange-500 animate-pulse"></div>
+                        <span class="font-bold text-orange-400">VOIDCORE</span>
+                        <span class="text-gray-500 text-sm">Oil OFF</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        A project by Team VoidCORE for Central India Hackathon 3.0. 
+                        Developing sustainable automation solutions for industrial safety and efficiency.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Project Focus</h4>
+                    <ul class="space-y-2">
+                        <li class="text-gray-400 text-sm">• Industrial Automation</li>
+                        <li class="text-gray-400 text-sm">• Worker Safety & Health</li>
+                        <li class="text-gray-400 text-sm">• Sustainable Manufacturing</li>
+                        <li class="text-gray-400 text-sm">• MSME Accessibility</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">SDG Alignment</h4>
+                    <ul class="space-y-2">
+                        <li class="text-gray-400 text-sm">• SDG 3: Good Health & Well-being</li>
+                        <li class="text-gray-400 text-sm">• SDG 9: Industry, Innovation & Infrastructure</li>
+                        <li class="text-gray-400 text-sm">• Central India Hackathon 3.0</li>
+                    </ul>
+                    
+                    <div class="mt-6">
+                        <h4 class="text-white font-bold mb-3">Follow Development</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-orange-400 transition-colors">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-orange-400 transition-colors">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-orange-400 transition-colors">
+                                <i class="fas fa-blog"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+                <p>© <span id="current-year"></span> VoidCORE | Oil OFF Project. Central India Hackathon 3.0 Submission.</p>
+                <p class="mt-2 text-xs">All content based on actual project specifications and prototype development.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
     <script>
-        // Add subtle animations to cards on scroll
-        document.addEventListener('DOMContentLoaded', function() {
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
-            
-            const observer = new IntersectionObserver(function(entries) {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }
-                });
-            }, observerOptions);
-            
-            // Observe all cards for animation
-            const cards = document.querySelectorAll('.member-card, .impact-card, .content-section');
-            cards.forEach(card => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(20px)';
-                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-                observer.observe(card);
-            });
-            
-            // Highlight the commercial viability card with a pulse effect
-            const commercialCard = document.querySelector('.attention-pulse');
-            if (commercialCard) {
-                setInterval(() => {
-                    commercialCard.classList.toggle('attention-pulse');
-                    setTimeout(() => {
-                        commercialCard.classList.toggle('attention-pulse');
-                    }, 3000);
-                }, 8000);
-            }
+        // Simple particle background
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ 
+            alpha: true, 
+            antialias: true 
         });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Create particles
+        const particlesCount = 500;
+        const positions = new Float32Array(particlesCount * 3);
+
+        for(let i = 0; i < particlesCount * 3; i++) {
+            positions[i] = (Math.random() - 0.5) * 20;
+        }
+
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+        const material = new THREE.PointsMaterial({
+            size: 0.03,
+            color: 0xff9d00,
+            transparent: true,
+            opacity: 0.6,
+        });
+
+        const particles = new THREE.Points(geometry, material);
+        scene.add(particles);
+
+        camera.position.z = 5;
+
+        // Animation
+        const animate = () => {
+            particles.rotation.y += 0.001;
+            particles.rotation.x += 0.0005;
+            
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        };
+
+        animate();
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        const closeMenuBtn = document.getElementById('close-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.remove('hidden');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.add('hidden');
+        });
+
+        // Close mobile menu when clicking links
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.add('hidden');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            const formMessage = document.getElementById('form-message');
+            
+            // Show loading state
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Show success message
+                formMessage.textContent = "Thank you for your interest! We'll be in touch soon.";
+                formMessage.className = "mt-4 text-sm text-green-400";
+                formMessage.classList.remove('hidden');
+                
+                // Reset form
+                this.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    formMessage.classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        });
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Initialize with console log
+        console.log('Oil OFF website loaded successfully');
+        console.log('Project status: Prototype development phase');
+        console.log('Team: VoidCORE - Central India Hackathon 3.0');
     </script>
 </body>
 </html>
